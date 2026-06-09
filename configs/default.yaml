@@ -1,0 +1,31 @@
+# ego-annotator V1 config. Everything here is overridable; the caption block is
+# the hot-swap surface.
+
+ingest:
+  fps: 2.0
+  asr: false              # set true once WhisperX is wired up
+  asr_model: large-v3
+
+segment:
+  method: uniform         # uniform | scenedetect | motion (action boundaries: TODO)
+  window: 8.0             # seconds per segment (uniform baseline)
+  min_len: 1.0
+
+caption:
+  primary: dummy          # dummy | qwen7b | qwen32b | gemini   <-- hot-swap here
+  fallback: null          # e.g. qwen32b or gemini for low-confidence clips
+  threshold: 0.6          # primary confidence < threshold -> escalate to fallback
+  params: {}              # kwargs passed to the primary provider
+  fallback_params: {}     # kwargs passed to the fallback provider
+
+verify:
+  enabled: false          # Scheme B agentic verification (placeholder)
+  threshold: 0.5          # only verify clips below this confidence
+
+reduce:
+  enabled: true
+  merge_gap: 0.5          # merge adjacent identical captions within this gap (s)
+
+export:
+  out_dir: outputs
+  format: jsonl

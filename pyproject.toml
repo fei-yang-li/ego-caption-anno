@@ -1,0 +1,25 @@
+[project]
+name = "ego-annotator"
+version = "0.1.0"
+description = "Egocentric video temporal segmentation + semantic captioning (Scheme A backbone + B fallback, hot-swappable captioners)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+qwen = ["torch", "transformers>=4.57", "qwen-vl-utils", "vllm>=0.6"]
+gemini = ["google-genai>=0.3"]
+asr = ["whisperx"]
+video = ["opencv-python", "scenedetect>=0.7"]
+dev = ["pytest>=7"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
